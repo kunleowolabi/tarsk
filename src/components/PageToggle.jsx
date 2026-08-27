@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext'
 const PageToggle = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const { signOut } = useAuth()
+  const { signOut, user } = useAuth()
 
   const isOverview = location.pathname === '/'
 
@@ -15,13 +15,12 @@ const PageToggle = () => {
 
   return (
     <header className="relative flex items-center justify-center px-8 py-5 bg-white">
-      <div
-        className="absolute left-8 flex items-center gap-2 cursor-pointer"
+      <span
+        className="absolute left-8 text-xl font-bold text-black tracking-tight cursor-pointer"
         onClick={() => navigate('/')}
       >
-        <img src="/logo-icon.svg" alt="Tarsk" className="w-8 h-8" />
-        <span className="text-lg font-semibold text-black tracking-tight">Tarsk</span>
-      </div>
+        Tarsk
+      </span>
 
       <div className="bg-gray-100 rounded-full p-1 flex">
         <button
@@ -49,6 +48,7 @@ const PageToggle = () => {
             <circle cx="12" cy="7" r="4" />
           </svg>
         </div>
+        <span className="text-sm text-gray-400">{user?.email}</span>
         <button
           onClick={handleSignOut}
           className="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-400 hover:text-black transition-colors"
